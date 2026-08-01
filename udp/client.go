@@ -2,7 +2,7 @@ package udplevis
 
 import (
   "net"
-  "levis"
+	"github.com/jayluxferro/levis/v1"
 )
 
 // Conn is a Levis client connection.
@@ -23,11 +23,11 @@ func Dial(n, addr string) (*Conn, error) {
     return nil, err
   }
 
-  return &Conn{s, make([]byte, levis.MaxPktLen)}, nil
+  return &Conn{s, make([]byte, v1.MaxPktLen)}, nil
 }
 
 // send a message and receive a response if any.
-func (c *Conn) Send(req levis.Message) (*levis.Message, error){
+func (c *Conn) Send(req v1.Message) (*v1.Message, error){
   err := Transmit(c.conn, nil, req)
   if err != nil {
     return nil, err

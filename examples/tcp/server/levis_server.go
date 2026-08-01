@@ -1,19 +1,19 @@
 package main
 
 import (
-	"levis"
+	"github.com/jayluxferro/levis/v1"
 	"log"
 	"net"
-	"tcplevis"
+	"github.com/jayluxferro/levis/tcp"
 	"os"
 )
 
-func handleA(l *net.TCPConn, a *net.TCPAddr, m *levis.Message) *levis.Message {
+func handleA(l *net.TCPConn, a *net.TCPAddr, m *v1.Message) *v1.Message {
 	log.Printf("Got message in handleA: %#v from %v", m, l.RemoteAddr().String())
 	if m.IsConfirmable() {
-		res := &levis.Message{
-			Type:						levis.Acknowledgement,
-			Code:						levis.POST,
+		res := &v1.Message{
+			Type:						v1.Acknowledgement,
+			Code:						v1.POST,
 			ContentFormat:	m.ContentFormat,
 			MessageID:			m.MessageID,
 			Payload:				m.Payload,

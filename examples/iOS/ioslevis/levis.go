@@ -1,11 +1,11 @@
 package ioslevis
 
 import (
-	"levis"
+	"github.com/jayluxferro/levis/v1"
 	"log"
 	"net"
-	"tcplevis"
-	"udplevis"
+	"github.com/jayluxferro/levis/tcp"
+	"github.com/jayluxferro/levis/udp"
 	"time"
 	"fmt"
 )
@@ -19,12 +19,12 @@ func StartTCPServer(endpoint string){
 	log.Fatal(tcplevis.ListenAndServe("tcp", endpoint, mux))
 }
 
-func handleTCP(l *net.TCPConn, a *net.TCPAddr, m *levis.Message) *levis.Message {
+func handleTCP(l *net.TCPConn, a *net.TCPAddr, m *v1.Message) *v1.Message {
 	log.Printf("Got message in handleTCP: %#v from %v", m, l.RemoteAddr().String())
 	if m.IsConfirmable() {
-		res := &levis.Message{
-			Type:						levis.Acknowledgement,
-			Code:						levis.POST,
+		res := &v1.Message{
+			Type:						v1.Acknowledgement,
+			Code:						v1.POST,
 			ContentFormat:	m.ContentFormat,
 			MessageID:			m.MessageID,
 			Payload:				m.Payload,
@@ -36,11 +36,11 @@ func handleTCP(l *net.TCPConn, a *net.TCPAddr, m *levis.Message) *levis.Message 
 }
 
 func StartTCPClient(endpoint string, payload string){
-	req := levis.Message{
-		Type:						levis.Confirmable,
-		Code:						levis.GET,
+	req := v1.Message{
+		Type:						v1.Confirmable,
+		Code:						v1.GET,
 		MessageID:			255,
-		ContentFormat:	levis.AppJSON,
+		ContentFormat:	v1.AppJSON,
 		Payload:				[]byte(payload),
 	}
 
@@ -72,11 +72,11 @@ func StartUDPServer(endpoint string){
 }
 
 func StartUDPClient(endpoint string, payload string){
-	req := levis.Message{
-		Type:						levis.Confirmable,
-		Code:						levis.GET,
+	req := v1.Message{
+		Type:						v1.Confirmable,
+		Code:						v1.GET,
 		MessageID:			255,
-		ContentFormat:	levis.AppJSON,
+		ContentFormat:	v1.AppJSON,
 		Payload:				[]byte(payload),
   }
 
@@ -97,12 +97,12 @@ func StartUDPClient(endpoint string, payload string){
 	}
 }
 
-func handleUDP(l *net.UDPConn, a *net.UDPAddr, m *levis.Message) *levis.Message {
+func handleUDP(l *net.UDPConn, a *net.UDPAddr, m *v1.Message) *v1.Message {
 	log.Printf("Got message in handleUDP: %#v from %v", m, a.String())
 	if m.IsConfirmable() {
-		res := &levis.Message{
-			Type:						levis.Acknowledgement,
-			Code:						levis.POST,
+		res := &v1.Message{
+			Type:						v1.Acknowledgement,
+			Code:						v1.POST,
 			ContentFormat:	m.ContentFormat,
 			MessageID:			m.MessageID,
 			Payload:				m.Payload,

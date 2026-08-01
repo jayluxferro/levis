@@ -1,7 +1,7 @@
 package udplevis
 
 import (
-	"levis"
+	"github.com/jayluxferro/levis/v1"
 	"net"
 )
 
@@ -52,18 +52,18 @@ var _ = Handler(&ServeMux{})
 
 // ServeLevis handles a single Levis message.  The message arrives from
 // the given listener having originated from the given UDPAddr.
-func (mux *ServeMux) ServeLevis(l *net.UDPConn, a *net.UDPAddr, m *levis.Message) *levis.Message {
-	h, _ := mux.match(levis.ProtocolName)
+func (mux *ServeMux) ServeLevis(l *net.UDPConn, a *net.UDPAddr, m *v1.Message) *v1.Message {
+	h, _ := mux.match(v1.ProtocolName)
 	return h.ServeLevis(l, a, m)
 }
 
 // Handle configures a handler for the given path.
 func (mux *ServeMux) Handle(handler Handler) {
-	pattern := levis.ProtocolName
+	pattern := v1.ProtocolName
 	mux.m[pattern] = muxEntry{h: handler, pattern: pattern}
 }
 
 // HandleFunc configures a handler for the given path.
-func (mux *ServeMux) HandleFunc(f func(l *net.UDPConn, a *net.UDPAddr, m *levis.Message) *levis.Message) {
+func (mux *ServeMux) HandleFunc(f func(l *net.UDPConn, a *net.UDPAddr, m *v1.Message) *v1.Message) {
 	mux.Handle(FuncHandler(f))
 }

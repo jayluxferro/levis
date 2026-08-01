@@ -3,17 +3,17 @@ package main
 import (
 	"log"
 	"net"
-	"levis"
-  "udplevis"
+	"github.com/jayluxferro/levis/v1"
+  "github.com/jayluxferro/levis/udp"
 	"os"
 )
 
-func handleA(l *net.UDPConn, a *net.UDPAddr, m *levis.Message) *levis.Message {
+func handleA(l *net.UDPConn, a *net.UDPAddr, m *v1.Message) *v1.Message {
 	log.Printf("Got message in handleA: %#v from %v", m, a.String())
 	if m.IsConfirmable() {
-		res := &levis.Message{
-			Type:						levis.Acknowledgement,
-			Code:						levis.POST,
+		res := &v1.Message{
+			Type:						v1.Acknowledgement,
+			Code:						v1.POST,
 			ContentFormat:	m.ContentFormat,
 			MessageID:			m.MessageID,
 			Payload:				m.Payload,

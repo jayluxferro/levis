@@ -3,11 +3,11 @@ package udplevis
 import (
   "net"
   "time"
-  "levis"
+	"github.com/jayluxferro/levis/v1"
 )
 
 // Transmit a message
-func Transmit(l *net.UDPConn, a *net.UDPAddr, m levis.Message) error {
+func Transmit(l *net.UDPConn, a *net.UDPAddr, m v1.Message) error {
   d, err := m.MarshalBinary()
   if err != nil {
     return err
@@ -23,13 +23,13 @@ func Transmit(l *net.UDPConn, a *net.UDPAddr, m levis.Message) error {
 }
 
 // Receive a message
-func Receive(l *net.UDPConn, buf []byte) (levis.Message, error) {
-  l.SetReadDeadline(time.Now().Add(levis.ResponseTimeout)) 
+func Receive(l *net.UDPConn, buf []byte) (v1.Message, error) {
+  l.SetReadDeadline(time.Now().Add(v1.ResponseTimeout)) 
 
   nr, _, err := l.ReadFromUDP(buf)
   if err != nil {
-    return levis.Message{}, err
+    return v1.Message{}, err
   }
 
-  return levis.ParseMessage(buf[:nr])
+  return v1.ParseMessage(buf[:nr])
 }

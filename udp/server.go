@@ -1,7 +1,7 @@
 package udplevis
 
 import (
-	"levis"
+	"github.com/jayluxferro/levis/v1"
 	"log"
 	"net"
 	"time"
@@ -10,24 +10,24 @@ import (
 // Handler is a type that handles Levis messages.
 type Handler interface {
 	// Handle the message and optionally return a response message.
-	ServeLevis(l *net.UDPConn, a *net.UDPAddr, m *levis.Message) *levis.Message
+	ServeLevis(l *net.UDPConn, a *net.UDPAddr, m *v1.Message) *v1.Message
 }
 
-type funcHandler func(l *net.UDPConn, a *net.UDPAddr, m *levis.Message) *levis.Message
+type funcHandler func(l *net.UDPConn, a *net.UDPAddr, m *v1.Message) *v1.Message
 
-func (f funcHandler) ServeLevis(l *net.UDPConn, a *net.UDPAddr, m *levis.Message) *levis.Message {
+func (f funcHandler) ServeLevis(l *net.UDPConn, a *net.UDPAddr, m *v1.Message) *v1.Message {
 	return f(l, a, m)
 }
 
 // FuncHandler builds a handler from a function.
-func FuncHandler(f func(l *net.UDPConn, a *net.UDPAddr, m *levis.Message) *levis.Message) Handler {
+func FuncHandler(f func(l *net.UDPConn, a *net.UDPAddr, m *v1.Message) *v1.Message) Handler {
 	return funcHandler(f)
 }
 
 func handlePacket(l *net.UDPConn, data []byte, u *net.UDPAddr,
 	rh Handler) {
 
-	msg, err := levis.ParseMessage(data)
+	msg, err := v1.ParseMessage(data)
 	if err != nil {
 		log.Printf("Error parsing %v", err)
 		return
@@ -57,7 +57,7 @@ func ListenAndServe(n, addr string, rh Handler) error {
 // Serve processes incoming UDP packets on the given listener, and processes
 // these requests forever (or until the listener is closed).
 func Serve(listener *net.UDPConn, rh Handler) error {
-	buf := make([]byte, levis.MaxPktLen)
+	buf := make([]byte, v1.MaxPktLen)
 	for {
 		nr, addr, err := listener.ReadFromUDP(buf)
 		if err != nil {

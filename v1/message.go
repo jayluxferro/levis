@@ -1,4 +1,4 @@
-package levis
+package v1
 
 import (
 	"bytes"

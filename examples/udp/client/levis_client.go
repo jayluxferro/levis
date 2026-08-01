@@ -3,8 +3,8 @@ package main
 import (
 	"log"
 	"os"
-  "udplevis"
-  "levis"
+  "github.com/jayluxferro/levis/udp"
+	"github.com/jayluxferro/levis/v1"
 	"fmt"
 	"time"
 )
@@ -21,11 +21,11 @@ func main() {
 	}else {
 payload = "{'data': '" + os.Args[2] + "'}"
 	}
-	req := levis.Message{
-		Type:						levis.Confirmable,
-		Code:						levis.GET,
+	req := v1.Message{
+		Type:						v1.Confirmable,
+		Code:						v1.GET,
 		MessageID:			255,
-		ContentFormat:	levis.AppJSON,
+		ContentFormat:	v1.AppJSON,
 		Payload:				[]byte(payload),
   }
 

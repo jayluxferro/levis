@@ -1,9 +1,9 @@
 package main
 
 import (
-	"levis"
+	"github.com/jayluxferro/levis/v1"
 	"log"
-	"tcplevis"
+	"github.com/jayluxferro/levis/tcp"
   "os"
 	"fmt"
 	"time"
@@ -23,11 +23,11 @@ func main() {
 	}
 
 
-	req := levis.Message{
-		Type:						levis.Confirmable,
-		Code:						levis.GET,
+	req := v1.Message{
+		Type:						v1.Confirmable,
+		Code:						v1.GET,
 		MessageID:			255,
-		ContentFormat:	levis.AppJSON,
+		ContentFormat:	v1.AppJSON,
 		Payload:				[]byte(payload),
 	}
 
