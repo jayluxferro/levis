@@ -124,6 +124,29 @@ func main() {
 	}
 	out = append(out, envRec)
 
+	// Binary AEAD envelope
+	aeadRaw, err := os.ReadFile(filepath.Join(dir, "envelope-aead.bin"))
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "read envelope-aead.bin: %v\n", err)
+		os.Exit(1)
+	}
+	aeadCh, err := v2.NewBinarySecureChannel([]byte(*secret), *channelID, nil)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "init BinarySecureChannel: %v\n", err)
+		os.Exit(1)
+	}
+	aeadPkt, err := aeadCh.Decode(aeadRaw)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "decode envelope-aead.bin: %v\n", err)
+		os.Exit(1)
+	}
+	aeadRec, err := toRecord("envelope-aead.bin", len(aeadRaw), aeadPkt)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	out = append(out, aeadRec)
+
 	enc, err := json.MarshalIndent(out, "", "  ")
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "marshal output: %v\n", err)
