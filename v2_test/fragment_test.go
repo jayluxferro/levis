@@ -245,3 +245,21 @@ func TestFragmentRejectsShortFragment(t *testing.T) {
 		t.Fatal("ReassembleFragments with a short fragment succeeded")
 	}
 }
+
+func TestReassembleRejectsTrailingMissingFragment(t *testing.T) {
+	pkt := v2.BuildRequest(testContentName, 1, bigPayload(t), v2.FixtureFlowID(1, ""))
+	fragments, err := v2.FragmentPacket(pkt, v2.DefaultMTU)
+	if err != nil {
+		t.Fatalf("FragmentPacket: %v", err)
+	}
+	if len(fragments) < 2 {
+		t.Fatalf("expected >= 2 fragments, got %d", len(fragments))
+	}
+	// Drop the final fragment so seqNum has no gap (0..n-2) but count < seqLen.
+	truncated := fragments[:len(fragments)-1]
+	if _, err := v2.ReassembleFragments(truncated); err == nil {
+		t.Fatal("ReassembleFragments with trailing missing fragment succeeded")
+	} else if !strings.Contains(err.Error(), "missing fragments") {
+		t.Errorf("error = %q, want missing fragments", err)
+	}
+}

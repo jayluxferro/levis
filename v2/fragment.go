@@ -80,9 +80,13 @@ func ReassembleFragments(fragments [][]byte) (*LevisPacket, error) {
 	sort.Slice(decoded, func(i, j int) bool { return decoded[i].SeqNum < decoded[j].SeqNum })
 
 	base := decoded[0]
+	expectedCount := int(base.SeqLen)
 	for i, pkt := range decoded {
 		if int(pkt.SeqNum) != i {
 			return nil, fmt.Errorf("levis: fragment gap at index %d: expected seq=%d, got seq=%d", i, i, pkt.SeqNum)
+		}
+		if int(pkt.SeqLen) != expectedCount {
+			return nil, fmt.Errorf("levis: fragment %d seqLen mismatch: got %d, want %d", i, pkt.SeqLen, expectedCount)
 		}
 		if pkt.NdnPayloadHash != base.NdnPayloadHash {
 			return nil, fmt.Errorf("levis: fragment %d ndnPayloadHash mismatch", i)
@@ -90,6 +94,9 @@ func ReassembleFragments(fragments [][]byte) (*LevisPacket, error) {
 		if pkt.MsgType != base.MsgType {
 			return nil, fmt.Errorf("levis: fragment %d msgType mismatch: got %d, want %d", i, pkt.MsgType, base.MsgType)
 		}
+	}
+	if expectedCount < 1 || len(decoded) != expectedCount {
+		return nil, fmt.Errorf("levis: missing fragments: expected %d, got %d", expectedCount, len(decoded))
 	}
 
 	var combined []byte
